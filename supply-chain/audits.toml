@@ -1,0 +1,71 @@
+
+# cargo-vet audits file
+
+[[audits.curve25519-dalek]]
+who = "David Schryer <schryer@gmail.com>"
+criteria = "safe-to-deploy"
+delta = "5.0.0 -> 5.1.0"
+notes = "Delta read by Claude, findings in Sustenaut/pubrel#121; not a cryptographer's review. Base 5.0.0 is exempt, not audited. Recorded here as in pubrel, David's decision of 2026-12-09."
+
+[[trusted.aws-lc-rs]]
+criteria = "safe-to-deploy"
+user-id = 156764 # Justin W Smith (justsmth)
+start = "2023-04-11"
+end = "2027-10-09"
+notes = "David approved on 2026-12-14 trusting AWS's publisher of aws-lc-rs and aws-lc-sys for pubsign, rather than reviewing AWS-LC's C and assembly here; same end date as the dtolnay trust in publet and pubrel."
+
+[[trusted.aws-lc-sys]]
+criteria = "safe-to-deploy"
+user-id = 156764 # Justin W Smith (justsmth)
+start = "2022-11-09"
+end = "2027-10-09"
+notes = "David approved on 2026-12-14 trusting AWS's publisher of aws-lc-rs and aws-lc-sys for pubsign, rather than reviewing AWS-LC's C and assembly here; same end date as the dtolnay trust in publet and pubrel."
+
+[[trusted.proc-macro2]]
+criteria = "safe-to-deploy"
+user-id = 3618 # David Tolnay (dtolnay)
+start = "2019-04-23"
+end = "2027-10-05"
+notes = "Trusted by Mozilla, ISRG and the Bytecode Alliance, whose audits this project imports; pubsign adopts their decision rather than re-reviewing."
+
+[[trusted.serde]]
+criteria = "safe-to-deploy"
+user-id = 3618 # David Tolnay (dtolnay)
+start = "2019-03-01"
+end = "2027-10-09"
+notes = "Trusted by Mozilla, ISRG and the Bytecode Alliance, whose audits this project imports; pubsign adopts their decision rather than re-reviewing, as pubrel does."
+
+[[trusted.serde_core]]
+criteria = "safe-to-deploy"
+user-id = 3618 # David Tolnay (dtolnay)
+start = "2025-09-13"
+end = "2027-10-09"
+notes = "Trusted by Mozilla, ISRG and the Bytecode Alliance, whose audits this project imports; pubsign adopts their decision rather than re-reviewing, as pubrel does."
+
+[[trusted.serde_derive]]
+criteria = "safe-to-deploy"
+user-id = 3618 # David Tolnay (dtolnay)
+start = "2019-03-01"
+end = "2027-10-09"
+notes = "Trusted by Mozilla, ISRG and the Bytecode Alliance, whose audits this project imports; pubsign adopts their decision rather than re-reviewing, as pubrel does."
+
+[[trusted.serde_json]]
+criteria = "safe-to-deploy"
+user-id = 3618 # David Tolnay (dtolnay)
+start = "2019-02-28"
+end = "2027-10-09"
+notes = "Trusted by Mozilla, ISRG and the Bytecode Alliance, whose audits this project imports; pubsign adopts their decision rather than re-reviewing, as pubrel does."
+
+[[trusted.syn]]
+criteria = "safe-to-deploy"
+user-id = 3618 # David Tolnay (dtolnay)
+start = "2019-03-01"
+end = "2027-10-05"
+notes = "Trusted by Mozilla, ISRG and the Bytecode Alliance, whose audits this project imports; pubsign adopts their decision rather than re-reviewing."
+
+[[trusted.unicode-ident]]
+criteria = "safe-to-deploy"
+user-id = 3618 # David Tolnay (dtolnay)
+start = "2021-10-02"
+end = "2027-10-05"
+notes = "Trusted by Mozilla, ISRG and the Bytecode Alliance, whose audits this project imports; pubsign adopts their decision rather than re-reviewing."

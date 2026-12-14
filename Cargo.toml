@@ -1,0 +1,55 @@
+[package]
+name = "pubsign"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.88"
+license = "Apache-2.0"
+description = "Post-quantum signing for publet and the pub* packages: ML-DSA-87 with external mu, SHA-384, and a prepare/attach contract for keys held elsewhere."
+repository = "https://github.com/Sustenaut/pubsign"
+documentation = "https://docs.rs/pubsign"
+readme = "README.md"
+keywords = ["ml-dsa", "post-quantum", "signature", "fips-204", "publet"]
+categories = ["cryptography"]
+# Anchored with /: like gitignore patterns, a bare name matches at any depth.
+include = ["/src/**/*.rs", "/README.md", "/CHANGELOG.md", "/LICENSE", "/SECURITY.md", "/SUPPLY-CHAIN.md", "/TESTING.md"]
+
+[package.metadata.docs.rs]
+all-features = true
+rustdoc-args = ["--generate-link-to-definition"]
+
+[lib]
+name = "pubsign"
+path = "src/lib.rs"
+
+[[bin]]
+name = "pubsign"
+path = "src/main.rs"
+
+[dependencies]
+# ML-DSA-87 (FIPS 204) and SHA-2, from AWS-LC. Default features: the
+# non-FIPS build of the same library; `fips` would link aws-lc-fips-sys.
+aws-lc-rs = "1.20.0"
+# Ed25519 verification of legacy signatures only, as publet-core verifies them.
+ed25519-dalek = { version = "3", default-features = false }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+# SHAKE256 for external mu (FIPS 204 section 6.2): aws-lc-rs has no SHAKE.
+sha3 = { version = "0.11", default-features = false }
+
+[profile.release]
+overflow-checks = true
+
+[lints.rust]
+unsafe_code = "forbid"
+missing_docs = "deny"
+missing_debug_implementations = "warn"
+unreachable_pub = "warn"
+rust_2018_idioms = { level = "warn", priority = -1 }
+
+[lints.clippy]
+all = { level = "warn", priority = -1 }
+pedantic = { level = "warn", priority = -1 }
+unwrap_used = "deny"
+expect_used = "deny"
+panic = "deny"
+indexing_slicing = "deny"
