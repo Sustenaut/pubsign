@@ -1,0 +1,10 @@
+/target
+# A directory or a link: pubrel prepare links the checkout's .venv into its worktree.
+.venv
+__pycache__/
+.pytest_cache/
+*.pyc
+# A corpus's working store and secret key; objects/ is its durable form.
+/corpus/.publet/
+# Local secrets, such as the Bitwarden token ./with-secrets reads: never committed.
+.env

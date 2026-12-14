@@ -1,0 +1,144 @@
+
+# cargo-vet config file
+
+[cargo-vet]
+version = "0.10"
+
+[imports.bytecode-alliance]
+url = "https://raw.githubusercontent.com/bytecodealliance/wasmtime/main/supply-chain/audits.toml"
+
+[imports.embark-studios]
+url = "https://raw.githubusercontent.com/EmbarkStudios/rust-ecosystem/main/audits.toml"
+
+[imports.google]
+url = "https://raw.githubusercontent.com/google/supply-chain/main/audits.toml"
+
+[imports.isrg]
+url = "https://raw.githubusercontent.com/divviup/libprio-rs/main/supply-chain/audits.toml"
+
+[imports.mozilla]
+url = "https://raw.githubusercontent.com/mozilla/supply-chain/main/audits.toml"
+
+[imports.pubunit]
+url = "https://raw.githubusercontent.com/schryer/pubunit/main/supply-chain/audits.toml"
+
+[imports.zcash]
+url = "https://raw.githubusercontent.com/zcash/rust-ecosystem/main/supply-chain/audits.toml"
+
+[policy.pubsign]
+audit-as-crates-io = false
+
+[[exemptions.block-buffer]]
+version = "0.12.1"
+criteria = "safe-to-deploy"
+notes = "Copied from Sustenaut/publet, which exempts the same version; the note is publet's. Ships in publet-core and publet-algorithms (via digest, for sha2 0.11 and ed25519-dalek 3); replaces 0.10.4, which has GHSA-qwgh-2vcv-g2f7. Imported audits chain to 0.10.4 (Zcash crypto-reviewed delta 0.10.3 to 0.10.4); nothing covers 0.10.4 to 0.12.1 (9 files, +964/-281). 22 unsafe uses in src. No advisory against 0.12.1. As of 2026-10-28. Review by 2027-01-28."
+
+[[exemptions.cc]]
+version = "1.4.5"
+criteria = "safe-to-deploy"
+notes = "Copied from Sustenaut/publet, which exempts the same version."
+
+[[exemptions.cmake]]
+version = "0.1.58"
+criteria = "safe-to-deploy"
+notes = "Copied from Sustenaut/publet, which exempts the same version."
+
+[[exemptions.crypto-common]]
+version = "0.2.2"
+criteria = "safe-to-deploy"
+notes = "Copied from Sustenaut/publet, which exempts the same version; the note is publet's. Ships in publet-core and publet-algorithms (via digest 0.11). Imported audits cover up to 0.1.6 (Zcash crypto-reviewed); nothing covers 0.1.7 to 0.2.2 (8 files, +775/-138). forbid(unsafe_code). No advisory. As of 2026-10-28. Review by 2027-01-28."
+
+[[exemptions.curve25519-dalek]]
+version = "5.0.0"
+criteria = "safe-to-deploy"
+notes = "Copied from Sustenaut/publet, which exempts the same version; the note is publet's. Ships in publet-core (via ed25519-dalek 3). Zcash's crypto-reviewed deltas reach 4.1.3 without a full base audit; nothing covers 4.1.3 to 5.0.0 (62 files, +4031/-1157). 38 unsafe uses in src (SIMD backends) and a build.rs. No advisory against 5.0.0 (RUSTSEC-2024-0344 is fixed from 4.1.3). As of 2026-10-28. Review by 2027-01-28."
+
+[[exemptions.curve25519-dalek-derive]]
+version = "0.1.1"
+criteria = "safe-to-deploy"
+notes = "Copied from Sustenaut/publet, which exempts the same version; the note is publet's. Google audited 0.1.0 (ub-risk-3, does-not-implement-crypto) and Zcash published a crypto-reviewed delta 0.1.0 to 0.1.1, but no registry set audits 0.1.0 as safe-to-deploy. As of 2026-10-05."
+
+[[exemptions.digest]]
+version = "0.11.3"
+criteria = "safe-to-deploy"
+notes = "Copied from Sustenaut/publet, which exempts the same version; the note is publet's. Ships in publet-core and publet-algorithms (via sha2 0.11). Imported deltas chain from 0.9.0 to 0.10.7 without a full base audit; nothing covers 0.10.7 to 0.11.3 (27 files, +2206/-1248). forbid(unsafe_code). No advisory. As of 2026-10-28. Review by 2027-01-28."
+
+[[exemptions.ed25519]]
+version = "3.0.0"
+criteria = "safe-to-deploy"
+notes = "Copied from Sustenaut/publet, which exempts the same version; the note is publet's. Ships in publet-core (via ed25519-dalek 3). Zcash's crypto-reviewed deltas reach 2.2.3 without a full base audit; nothing covers 2.2.3 to 3.0.0 (12 files, +297/-327). forbid(unsafe_code). No advisory. As of 2026-10-28. Review by 2027-01-28."
+
+[[exemptions.ed25519-dalek]]
+version = "3.0.0"
+criteria = "safe-to-deploy"
+notes = "Copied from Sustenaut/publet, which exempts the same version; the note is publet's. Ships in publet-core, which signs and verifies with it directly. No audit of any version in any cargo-vet registry set; the repo exempted 2.2.0. Diff from 2.2.0: 18 files, +813/-293. 4 unsafe uses in src. No advisory against 3.0.0 (RUSTSEC-2022-0093 is fixed from 2.0). As of 2026-10-28. Review by 2027-01-28."
+
+[[exemptions.find-msvc-tools]]
+version = "0.1.12"
+criteria = "safe-to-deploy"
+notes = "Copied from Sustenaut/publet, which exempts the same version."
+
+[[exemptions.getrandom]]
+version = "0.4.3"
+criteria = "safe-to-deploy"
+notes = "Copied from Sustenaut/publet, which exempts the same version."
+
+[[exemptions.hybrid-array]]
+version = "0.4.15"
+criteria = "safe-to-deploy"
+notes = "Copied from Sustenaut/publet, which exempts the same version; the note is publet's. Ships in publet-core and publet-algorithms (via block-buffer and crypto-common, replacing generic-array). Google audited 0.4.7 for undefined-behaviour risk only (ub-risk-1); no safe-to-deploy audit of any version. 4817 lines; 43 unsafe uses in src. No advisory. As of 2026-10-28. Review by 2027-01-28."
+
+[[exemptions.itoa]]
+version = "1.0.18"
+criteria = "safe-to-deploy"
+notes = "Copied from Sustenaut/publet, which exempts the same version."
+
+[[exemptions.jobserver]]
+version = "0.1.35"
+criteria = "safe-to-deploy"
+notes = "Copied from Sustenaut/publet, which exempts the same version."
+
+[[exemptions.keccak]]
+version = "0.2.2"
+criteria = "safe-to-deploy"
+notes = "SHAKE256's permutation for pubsign's external mu, through sha3 0.11. Imported audits reach 0.1.6; nothing covers 0.1.6 to 0.2.2 (17 files, +1033/-790). unsafe only in the aarch64 SHA3-instruction backend (11 uses, behind runtime CPU detection). No advisory. Not a cryptographer's review: a wrong mu cannot be accepted, since attach verifies every signature against the message. As of 2026-12-14. Review by 2027-03-14."
+
+[[exemptions.libc]]
+version = "0.2.189"
+criteria = "safe-to-deploy"
+notes = "Copied from Sustenaut/publet, which exempts the same version; the note is publet's. No full audit in the imported sets as of 2026-10-11; Mozilla's safe-to-deploy deltas reach 0.2.176. The published crates build it only on targets where cpufeatures needs it (aarch64 Linux, for sha2); the workspace's networking and build tools build it everywhere."
+
+[[exemptions.memchr]]
+version = "2.8.3"
+criteria = "safe-to-deploy"
+notes = "Copied from Sustenaut/publet, which exempts the same version."
+
+[[exemptions.r-efi]]
+version = "6.0.0"
+criteria = "safe-to-deploy"
+notes = "Copied from Sustenaut/publet, which exempts the same version."
+
+[[exemptions.sha2]]
+version = "0.11.0"
+criteria = "safe-to-deploy"
+notes = "Copied from Sustenaut/publet, which exempts the same version; the note is publet's. Ships in publet-core (content identifiers) and publet-algorithms (Merkle log). Imported audits cover 0.10.2 (ISRG) and deltas to 0.10.9; nothing covers 0.10.9 to 0.11.0 (51 files, +1885/-975). 53 unsafe uses in src (SIMD and asm backends). No advisory against 0.11.0. As of 2026-10-28. Review by 2027-01-28."
+
+[[exemptions.sha3]]
+version = "0.11.0"
+criteria = "safe-to-deploy"
+notes = "SHAKE256 for pubsign's external mu (FIPS 204 section 6.2): aws-lc-rs exposes no SHAKE. Imported audits reach 0.10.8; nothing covers 0.10.8 to 0.11.0 (40 files, +547/-1121). forbid(unsafe_code). No advisory. The mu it gives is checked against Python's hashlib in testdata/mldsa87-mu.json. As of 2026-12-14. Review by 2027-03-14."
+
+[[exemptions.signature]]
+version = "3.0.0"
+criteria = "safe-to-deploy"
+notes = "Copied from Sustenaut/publet, which exempts the same version; the note is publet's. Ships in publet-core (via ed25519 3). Zcash audited 2.1.0 and the delta to 2.2.0; nothing covers 2.2.0 to 3.0.0 (12 files, +649/-451). forbid(unsafe_code). No advisory. As of 2026-10-28. Review by 2027-01-28."
+
+[[exemptions.typenum]]
+version = "1.20.1"
+criteria = "safe-to-deploy"
+notes = "Copied from Sustenaut/publet, which exempts the same version; the note is publet's. Mozilla and Zcash published safe-to-deploy deltas 1.15.0 to 1.17.0; nothing covers 1.17.0 to this version, and no set has a full audit. Most of the crate is generated code. As of 2026-10-05."
+
+[[exemptions.zmij]]
+version = "1.0.23"
+criteria = "safe-to-deploy"
+notes = "Copied from Sustenaut/publet, which exempts the same version."

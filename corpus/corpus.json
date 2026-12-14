@@ -1,0 +1,11 @@
+{
+  "bound": 67108864,
+  "label": "pubsign's own publets",
+  "name": "pubsign",
+  "parents": [
+    {
+      "alias": "base",
+      "path": "../../publet-corpus"
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "kind": "rust",
+  "bin": "pubsign",
+  "exceptions": [
+    {
+      "rule": "RS-SUP-05",
+      "reason": "no release key yet: it is made, labelled \"pubsign release key\" and backed up in Bitwarden when the repository goes live, before the first release",
+      "until": "2027-01-31"
+    }
+  ],
+  "ci": {
+    "release": {
+      "pubrel": "0.9.2"
+    }
+  },
+  "protect": {
+    "checks": [
+      "ci / passed",
+      "release / release",
+      "integrations / scan"
+    ],
+    "release_app": 5529889
+  }
+}
