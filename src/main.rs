@@ -5,6 +5,7 @@
 use std::collections::BTreeMap;
 use std::process::ExitCode;
 
+use pubsign::gcpkms::AsymmetricSign;
 use pubsign::{Algorithm, Error, HashAlgorithm, LocalSigner, Policy, SignRequest, Signer, hex};
 
 const USAGE: &str = "usage: pubsign COMMAND [OPTIONS]
@@ -23,6 +24,11 @@ request is refused, 2 on bad usage.
                                          sign a request with a throwaway local key (tests only)
   attach --request FILE --message HEX --signature HEX
                                          accept a signature for a request, as JSON
+  kms-request --request FILE             the Cloud KMS asymmetricSign call for a request
+                                         whose key_ref is a key version, as JSON: path and body
+  kms-signature --request FILE --response FILE
+                                         the signature in KMS's answer to that call, once
+                                         KMS's CRC32Cs check out
   policy FILE [--accepts ALG [--attested]]
                                          check a policy, and whether it accepts an algorithm
   --version | --help";
@@ -163,6 +169,23 @@ fn run(command: &str, rest: &[String]) -> Result<String, Failure> {
                 &args.bytes("message")?,
                 &args.bytes("signature")?,
             )?))
+        }
+        "kms-request" => {
+            let args = Args::parse(rest, &[])?;
+            let call = AsymmetricSign::new(&read_request(args.text("request")?)?)?;
+            let body: serde_json::Value = serde_json::from_str(&call.body())
+                .map_err(|e| Error::Backend(format!("the body is not JSON: {e}")))?;
+            Ok(json(
+                &serde_json::json!({ "path": call.path(), "body": body }),
+            ))
+        }
+        "kms-signature" => {
+            let args = Args::parse(rest, &[])?;
+            let call = AsymmetricSign::new(&read_request(args.text("request")?)?)?;
+            let path = args.text("response")?;
+            let response = std::fs::read_to_string(path)
+                .map_err(|e| Failure::Usage(format!("{path}: {e}")))?;
+            Ok(hex::encode(&call.signature(&response)?))
         }
         "policy" => {
             let args = Args::parse(rest, &["attested"])?;

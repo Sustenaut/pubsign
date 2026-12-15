@@ -10,7 +10,7 @@ use crate::{Algorithm, Error, SignRequest, mldsa87};
 /// A key that signs [`SignRequest`]s.
 ///
 /// A signer checks that a request is for its own key, then signs. A signer
-/// whose key is held elsewhere sends only the request's mu; the message is
+/// whose key is held elsewhere sends only the request's mu. The message is
 /// passed too, for a signer whose library signs messages rather than mu,
 /// which must first check that the message gives the request's mu.
 /// Whatever a signer returns, [`attach`](crate::attach) verifies before it
@@ -39,8 +39,12 @@ pub trait Signer {
     ///
     /// # Errors
     ///
-    /// [`Error::KeyMismatch`] when the request is for another key, and
-    /// [`Error::Backend`] when the key's holder fails or refuses.
+    /// The signers here fail only if the request is for another key
+    /// ([`Error::KeyMismatch`]), its mu is not 64 bytes ([`Error::Length`]),
+    /// `message` does not give the request's mu, for a signer that signs the
+    /// message ([`Error::MuMismatch`]), or the key's holder fails or refuses
+    /// ([`Error::Backend`]). Another implementation should fail with the
+    /// same errors for the same reasons.
     fn sign(&self, request: &SignRequest, message: &[u8]) -> Result<Vec<u8>, Error>;
 }
 
@@ -198,9 +202,11 @@ impl Signer for LocalSigner {
 ///
 /// The KMS signs a request's mu with an ML-DSA-87 key version, and never
 /// sees the message. This module holds what does not need the network: the
-/// key version's name and the [`Signer`] around it. The [`Transport`](gcpkms::Transport) that
-/// reaches the KMS comes from elsewhere, so that every outside call goes
-/// through one place.
+/// key version's name, the asymmetricSign call as data
+/// ([`AsymmetricSign`](gcpkms::AsymmetricSign)), and the [`Signer`] around
+/// a key version. Whatever reaches KMS, a [`Transport`](gcpkms::Transport)
+/// or a caller in another language, comes from elsewhere, so that every
+/// outside call goes through one place that records it.
 ///
 /// ```
 /// use pubsign::gcpkms::{KeyVersion, KmsSigner, Transport};
@@ -228,6 +234,8 @@ pub mod gcpkms {
 
     use super::{Signer, for_this_key};
     use crate::{Algorithm, Error, SignRequest, mldsa87};
+
+    pub use crate::kms::AsymmetricSign;
 
     /// A KMS key version's resource name:
     /// `projects/P/locations/L/keyRings/R/cryptoKeys/K/cryptoKeyVersions/V`.

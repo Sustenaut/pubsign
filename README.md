@@ -20,7 +20,7 @@ pubsign = "0.1"
 
 ### Example
 
-A key held elsewhere signs a request's mu; the signature is accepted only
+A key held elsewhere signs a request's mu. The signature is accepted only
 once it verifies against the public key and the message:
 
 ```rust
@@ -50,7 +50,7 @@ assert_eq!(attached.key_ref, "test-key");
 | Hashing | `sha2-384`: SHA-384 (FIPS 180-4) |
 | Legacy | `ed25519` and `sha2-256` verify what they made before and make nothing new; a legacy signature counts only when a current one attests it, never by date |
 | Reserved | `slh-dsa`: the id is kept, nothing implements it |
-| Signers | `LocalSigner`, for tests and throwaway corpora only; `gcpkms`, the interface for a Google Cloud KMS key version, whose transport comes separately |
+| Signers | `LocalSigner`, for tests and throwaway corpora only. `gcpkms`, for a Google Cloud KMS key version: its asymmetricSign call as data, sent by the caller's own client |
 
 The trust anchor, which keys a repository trusts, is not in the policy: it
 belongs to the repository's own configuration.
@@ -58,7 +58,8 @@ belongs to the repository's own configuration.
 ### The `pubsign` command
 
 `pubsign` runs the library's operations on hexadecimal and JSON: `keygen`,
-`verify`, `mu`, `digest`, `prepare`, `local-sign`, `attach` and `policy`
+`verify`, `mu`, `digest`, `prepare`, `local-sign`, `attach`, `kms-request`,
+`kms-signature` and `policy`
 (`pubsign --help`). The Gherkin suite in `tests/` drives it, so an
 implementation in another language that provides the same command runs the
 same scenarios, with `PUBSIGN_BIN_DIR` pointing at it.

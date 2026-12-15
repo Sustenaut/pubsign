@@ -1,0 +1,4 @@
+{
+  "category": "added",
+  "change": "pubsign 0.1.1: gcpkms::AsymmetricSign writes Cloud KMS's asymmetricSign call for a request's mu (digest.externalMu, with its CRC32C) and reads the signature out of KMS's answer once KMS's CRC32Cs check out, with no network code; the pubsign command's kms-request and kms-signature do the same for a caller in another language. The tests now check keys, mu and signatures against RustCrypto's ml-dsa and run NIST's external-mu sigVer cases. The crate docs gain Examples and Related crates sections, Signer::sign and attach list every error, and SECURITY.md says when the checks run"
+}

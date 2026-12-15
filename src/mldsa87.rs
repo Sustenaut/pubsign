@@ -3,7 +3,7 @@
 //! A key held elsewhere, such as in a cloud KMS, signs mu rather than the
 //! message: the 64-byte "message representative" that ML-DSA.Sign would
 //! compute from the public key and the message itself. Computing it here
-//! keeps the message on this side; the signature is the same pure ML-DSA
+//! keeps the message on this side. The signature is the same pure ML-DSA
 //! signature, and verifies against the message as any other does.
 
 use sha3::Shake256;
