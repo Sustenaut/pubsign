@@ -15,17 +15,20 @@ from __future__ import annotations
 
 import base64
 import json
+import tomllib
 from pathlib import Path
 
 import pytest
 from pubtest.core import Result
 from pubtest.plugin import run_program
 from pubtest.steps import phrase
-from pytest_bdd import given, scenarios, when
+from pubtest.steps.result import outcome as outcome_of
+from pytest_bdd import given, scenarios, then, when
 
 scenarios("../features")
 
-TESTDATA = Path(__file__).resolve().parents[2] / "testdata"
+REPO = Path(__file__).resolve().parents[2]
+TESTDATA = REPO / "testdata"
 
 
 @pytest.fixture
@@ -314,3 +317,12 @@ def kms_attach(ctx, pubsign):
     assert read.code == 0, read.describe()
     ctx.ran(pubsign("attach", "--request", str(ctx.request), "--message", ctx.message.encode().hex(),
                     "--signature", read.stdout.strip()))
+
+
+@then("it prints its name and the version Cargo.toml states")
+def prints_own_version(pubtest_ctx, result):
+    # Read from Cargo.toml, never written here: a release bumps the version,
+    # and a scenario naming one fails the release that changes it.
+    package = tomllib.loads((REPO / "Cargo.toml").read_text())["package"]
+    run = outcome_of(pubtest_ctx, result)
+    assert run.stdout.strip() == f"{package['name']} {package['version']}", run.stdout

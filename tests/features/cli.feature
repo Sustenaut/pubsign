@@ -6,7 +6,7 @@ Feature: The pubsign command
   Scenario: --version prints the version
     When I run "pubsign --version"
     Then it succeeds
-    And it prints "pubsign 0.1.0"
+    And it prints its name and the version Cargo.toml states
 
   Scenario: --help lists the commands
     When I run "pubsign --help"
