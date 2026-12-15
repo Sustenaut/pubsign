@@ -1,0 +1,170 @@
+{
+  "claims": {
+    "identity": {
+      "class": "archival",
+      "content": "pubsign 0.1.0 is released as v0.1.0 from commit c0c66528594b76e1d37cc28dba1901b0327d7d5d.",
+      "data": {
+        "columns": [
+          {
+            "name": "name"
+          },
+          {
+            "name": "version"
+          },
+          {
+            "name": "check"
+          },
+          {
+            "name": "expect"
+          },
+          {
+            "name": "tag"
+          },
+          {
+            "name": "commit"
+          }
+        ],
+        "rows": [
+          [
+            "pubsign",
+            "0.1.0",
+            "pubsign --version",
+            "pubsign 0.1.0",
+            "v0.1.0",
+            "c0c66528594b76e1d37cc28dba1901b0327d7d5d"
+          ]
+        ]
+      },
+      "scope": "the published release v0.1.0 of pubsign",
+      "sources": [
+        {
+          "ref": "pubsign",
+          "revision": "c0c66528594b76e1d37cc28dba1901b0327d7d5d"
+        }
+      ]
+    },
+    "release": {
+      "class": "archival",
+      "content": "pubsign 0.1.0 was released on 2026-12-15 from commit c0c66528594b76e1d37cc28dba1901b0327d7d5d with these changes.",
+      "data": {
+        "columns": [
+          {
+            "name": "category"
+          },
+          {
+            "name": "change"
+          }
+        ],
+        "rows": [
+          [
+            "added",
+            "pubsign 0.1: ML-DSA-87 signing (FIPS 204, pure, hedged, empty context) with external mu, SHA-384, the algorithm and hash registry with legacy Ed25519 verification, a Signer trait with a local test signer and the Google Cloud KMS interface, the prepare/attach contract, the signing policy, and the pubsign command"
+          ]
+        ]
+      },
+      "depends": [
+        "#identity"
+      ],
+      "scope": "the published release v0.1.0 of pubsign",
+      "sources": [
+        {
+          "ref": "pubsign",
+          "revision": "c0c66528594b76e1d37cc28dba1901b0327d7d5d"
+        }
+      ]
+    },
+    "security": {
+      "class": "archival",
+      "content": "pubsign 0.1.0 passed these security checks before release on 2026-12-15.",
+      "data": {
+        "columns": [
+          {
+            "name": "kind"
+          },
+          {
+            "name": "name"
+          },
+          {
+            "name": "command"
+          },
+          {
+            "name": "tool"
+          },
+          {
+            "name": "result"
+          }
+        ],
+        "rows": [
+          [
+            "check",
+            "advisories, licences, bans and sources",
+            "cargo deny --locked check --hide-inclusion-graph",
+            "cargo-deny 0.20.2",
+            "advisories ok, bans ok, licenses ok, sources ok"
+          ],
+          [
+            "check",
+            "supply-chain audits",
+            "cargo vet --locked",
+            "cargo-vet 0.10.2",
+            "Vetting Succeeded (22 fully audited, 3 partially audited, 20 exempted)"
+          ],
+          [
+            "check",
+            "supply-chain report current",
+            ".venv/bin/pubrules supply-chain --check pubsign",
+            "pubrules 0.58.1",
+            "SUPPLY-CHAIN.md current for pubsign"
+          ],
+          [
+            "check",
+            "quality audit current",
+            ".venv/bin/pubrules audit --check",
+            "pubrules 0.58.1",
+            "audit/pubsign-0.1.0.md: pubsign 0.1.0 audited on 2026-12-15 by pubrules audit prepare (pubrules 0.58.1), judged rules reviewed by Claude Code following rust-crate-quality against the current standard "
+          ]
+        ]
+      },
+      "depends": [
+        "#identity"
+      ],
+      "scope": "the published release v0.1.0 of pubsign",
+      "sources": [
+        {
+          "ref": "pubsign",
+          "revision": "c0c66528594b76e1d37cc28dba1901b0327d7d5d"
+        }
+      ]
+    }
+  },
+  "created": "2026-12-15T00:00:00Z",
+  "sections": [
+    {
+      "heading": "Identity",
+      "items": [
+        {
+          "ref": "#identity"
+        }
+      ]
+    },
+    {
+      "heading": "Release",
+      "items": [
+        {
+          "ref": "#release"
+        }
+      ]
+    },
+    {
+      "heading": "Security",
+      "items": [
+        {
+          "ref": "#security"
+        }
+      ]
+    }
+  ],
+  "slug": "pkg.pubsign",
+  "tag": "PKG-PUBSIG-12-2026",
+  "title": "pubsign"
+}

@@ -1,4 +1,0 @@
-{
-  "category": "added",
-  "change": "pubsign 0.1: ML-DSA-87 signing (FIPS 204, pure, hedged, empty context) with external mu, SHA-384, the algorithm and hash registry with legacy Ed25519 verification, a Signer trait with a local test signer and the Google Cloud KMS interface, the prepare/attach contract, the signing policy, and the pubsign command"
-}
