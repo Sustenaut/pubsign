@@ -35,3 +35,17 @@ path = "fuzz_targets/verify.rs"
 test = false
 doc = false
 bench = false
+
+[[bin]]
+name = "key_version"
+path = "fuzz_targets/key_version.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "kms_answer"
+path = "fuzz_targets/kms_answer.rs"
+test = false
+doc = false
+bench = false

@@ -14,11 +14,13 @@ next version. Earlier versions get no separate fixes.
 
 ## What is checked
 
-On every pull request, pubrules' `rust-ci.yml` runs every check the Rust
-crate standard requires: formatting, clippy, docs, doc coverage, packaging,
-the tests on Linux, macOS, Windows, i686 and s390x, the Gherkin suite, the
-test vectors, the minimum Rust version, fuzzing, `cargo deny` and
-`cargo vet`. A release also needs a current quality audit in `audit/`.
+pubrules' `rust-ci.yml`, called by `.github/workflows/ci.yml`, runs every
+check the Rust crate standard requires: formatting, clippy, docs, doc
+coverage, packaging, the tests on Linux, macOS, Windows, i686 and s390x, the
+Gherkin suite, the test vectors, the minimum Rust version, fuzzing,
+`cargo deny`, `cargo vet` and OSV-Scanner. It runs on every pull request,
+on every push to `main`, every night (03:17 UTC), and when started by
+hand. A release also needs a current quality audit in `audit/`.
 
 **Fuzzing found** nothing yet.
 
@@ -40,5 +42,14 @@ builds keep integer overflow checks.
 - **The context string** is always empty: the build does not enable
   aws-lc-rs's `unstable` feature, the only one that signs or verifies with
   a context, and a request that carries one is refused.
+- **The Cloud KMS call** is written and read here, and sent by the caller's
+  own client: this crate reaches no network and holds no credentials. Mu
+  goes to KMS with its CRC32C, which KMS checks, and the signature comes
+  back with its own, checked here. The CRC32C and base64 code is this
+  crate's, tested against RFC 3720's check values and RFC 4648's vectors.
+  KMS's signature counts only once `attach` verifies it.
+- **The oracle:** RustCrypto's `ml-dsa`, a dev-dependency only, checks
+  this crate's keys, mu and signatures, and runs NIST's external-mu sigVer
+  cases. It is not in what a user of this crate builds.
 - **`LocalSigner`** keeps its key in ordinary memory. It is for tests and
   throwaway corpora, never for a key that matters.

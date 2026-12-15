@@ -28,6 +28,11 @@ url = "https://raw.githubusercontent.com/zcash/rust-ecosystem/main/supply-chain/
 [policy.pubsign]
 audit-as-crates-io = false
 
+[[exemptions.autocfg]]
+version = "1.5.2"
+criteria = "safe-to-run"
+notes = "Build-time probe of rustc's features, for num-traits' build script. No unsafe. Isrg, mozilla and pubunit trust its publisher (cuviper); imported audits reach 1.5.0, and 1.5.0 to 1.5.2 is 6 files, +89/-35. A dev-dependency of pubsign's tests only, through ml-dsa: no user of pubsign builds it. As of 2026-12-15. Review by 2027-03-15."
+
 [[exemptions.block-buffer]]
 version = "0.12.1"
 criteria = "safe-to-deploy"
@@ -43,10 +48,20 @@ version = "0.1.58"
 criteria = "safe-to-deploy"
 notes = "Copied from Sustenaut/publet, which exempts the same version."
 
+[[exemptions.cmov]]
+version = "0.5.4"
+criteria = "safe-to-deploy"
+notes = "Constant-time conditional moves, under ctutils. Its unsafe is inline assembly for cmov/csel on x86 and aarch64 (a portable fallback elsewhere) and casts between same-sized signed and unsigned slices. Listed for safe-to-deploy only because Cargo.lock records hybrid-array's optional ctutils dependency, which only ml-dsa's features enable: pubsign's normal build does not compile it. A dev-dependency of pubsign's tests only, through ml-dsa: no user of pubsign builds it. As of 2026-12-15. Review by 2027-03-15."
+
 [[exemptions.crypto-common]]
 version = "0.2.2"
 criteria = "safe-to-deploy"
 notes = "Copied from Sustenaut/publet, which exempts the same version; the note is publet's. Ships in publet-core and publet-algorithms (via digest 0.11). Imported audits cover up to 0.1.6 (Zcash crypto-reviewed); nothing covers 0.1.7 to 0.2.2 (8 files, +775/-138). forbid(unsafe_code). No advisory. As of 2026-10-28. Review by 2027-01-28."
+
+[[exemptions.ctutils]]
+version = "0.4.9"
+criteria = "safe-to-deploy"
+notes = "Constant-time comparison and selection for RustCrypto's crates. forbid(unsafe_code): its unsafe is in cmov. Listed for safe-to-deploy only because Cargo.lock records hybrid-array's optional ctutils dependency, which only ml-dsa's features enable: pubsign's normal build does not compile it. A dev-dependency of pubsign's tests only, through ml-dsa: no user of pubsign builds it. As of 2026-12-15. Review by 2027-03-15."
 
 [[exemptions.curve25519-dalek]]
 version = "5.0.0"
@@ -113,6 +128,21 @@ version = "2.8.3"
 criteria = "safe-to-deploy"
 notes = "Copied from Sustenaut/publet, which exempts the same version."
 
+[[exemptions.ml-dsa]]
+version = "0.1.3"
+criteria = "safe-to-run"
+notes = "RustCrypto's FIPS 204, the oracle in tests/oracle.rs and tests/kms.rs: it checks pubsign's keys, mu and signatures against an independent implementation, and runs NIST's external-mu sigVer cases. No unsafe. No advisory. A dev-dependency of pubsign's tests only, through ml-dsa: no user of pubsign builds it. As of 2026-12-15. Review by 2027-03-15."
+
+[[exemptions.module-lattice]]
+version = "0.2.7"
+criteria = "safe-to-run"
+notes = "The polynomial and NTT arithmetic under ml-dsa. No unsafe. No advisory. A dev-dependency of pubsign's tests only, through ml-dsa: no user of pubsign builds it. As of 2026-12-15. Review by 2027-03-15."
+
+[[exemptions.num-traits]]
+version = "0.2.19"
+criteria = "safe-to-run"
+notes = "Numeric traits for module-lattice. One unsafe use, to_int_unchecked after a range check, in float-to-integer casts. No advisory. A dev-dependency of pubsign's tests only, through ml-dsa: no user of pubsign builds it. As of 2026-12-15. Review by 2027-03-15."
+
 [[exemptions.r-efi]]
 version = "6.0.0"
 criteria = "safe-to-deploy"
@@ -128,10 +158,20 @@ version = "0.11.0"
 criteria = "safe-to-deploy"
 notes = "SHAKE256 for pubsign's external mu (FIPS 204 section 6.2): aws-lc-rs exposes no SHAKE. Imported audits reach 0.10.8; nothing covers 0.10.8 to 0.11.0 (40 files, +547/-1121). forbid(unsafe_code). No advisory. The mu it gives is checked against Python's hashlib in testdata/mldsa87-mu.json. As of 2026-12-14. Review by 2027-03-14."
 
+[[exemptions.shake]]
+version = "0.1.0"
+criteria = "safe-to-run"
+notes = "SHAKE128/256 for ml-dsa. forbid(unsafe_code). No advisory. A dev-dependency of pubsign's tests only, through ml-dsa: no user of pubsign builds it. As of 2026-12-15. Review by 2027-03-15."
+
 [[exemptions.signature]]
 version = "3.0.0"
 criteria = "safe-to-deploy"
 notes = "Copied from Sustenaut/publet, which exempts the same version; the note is publet's. Ships in publet-core (via ed25519 3). Zcash audited 2.1.0 and the delta to 2.2.0; nothing covers 2.2.0 to 3.0.0 (12 files, +649/-451). forbid(unsafe_code). No advisory. As of 2026-10-28. Review by 2027-01-28."
+
+[[exemptions.sponge-cursor]]
+version = "0.1.0"
+criteria = "safe-to-run"
+notes = "The byte cursor shake absorbs and squeezes through. 5 unsafe uses: unreachable_unchecked after position checks, and casts of the u64 state to its RATE bytes. No advisory. A dev-dependency of pubsign's tests only, through ml-dsa: no user of pubsign builds it. As of 2026-12-15. Review by 2027-03-15."
 
 [[exemptions.typenum]]
 version = "1.20.1"

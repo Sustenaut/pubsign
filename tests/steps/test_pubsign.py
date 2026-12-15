@@ -13,6 +13,7 @@ distinct outcomes they came to, for pubtest's Thens to compare.
 
 from __future__ import annotations
 
+import base64
 import json
 from pathlib import Path
 
@@ -160,7 +161,7 @@ def prepared(ctx, pubsign, tmp_path, key_ref, message_id, purpose, message):
     run = pubsign("prepare", "--key-ref", key_ref, "--public-key", ctx.keys[key_ref]["public_key"],
                   "--message-id", message_id, "--purpose", purpose, "--message", message.encode().hex())
     assert run.code == 0, run.describe()
-    path = tmp_path / f"request-{key_ref}-{message.encode().hex()}.json"
+    path = tmp_path / f"request-{key_ref.replace('/', '_')}-{message.encode().hex()}.json"
     path.write_text(run.stdout)
     return path
 
@@ -242,3 +243,74 @@ def verify_with_context(ctx, pubsign, context):
     key = ctx.keys[json.loads(ctx.request.read_text())["key_ref"]]
     ctx.ran(pubsign("verify", "mldsa87", "--public-key", key["public_key"], "--message",
                     ctx.message.encode().hex(), "--signature", ctx.signature, "--context", context))
+
+
+# --- Cloud KMS's asymmetricSign, as data ------------------------------------------
+
+
+def crc32c(data: bytes) -> int:
+    """CRC32C (Castagnoli), as KMS computes it, written here from RFC 3720."""
+    crc = 0xFFFFFFFF
+    for byte in data:
+        crc ^= byte
+        for _ in range(8):
+            crc = (crc >> 1) ^ 0x82F63B78 if crc & 1 else crc >> 1
+    return crc ^ 0xFFFFFFFF
+
+
+def kms_answer(ctx, pubsign, tmp_path, *, verified=True, changed=False, name=None):
+    """KMS's answer to the request's call: the key's signature, made here
+    with the throwaway key, as KMS would send it."""
+    request = json.loads(ctx.request.read_text())
+    signature = bytes.fromhex(signed(pubsign, ctx, request["key_ref"], ctx.request, ctx.message))
+    crc = crc32c(signature)
+    if changed:
+        signature = bytes([signature[0] ^ 1]) + signature[1:]
+    answer = {
+        "name": name or request["key_ref"],
+        "signature": base64.b64encode(signature).decode(),
+        "signatureCrc32c": str(crc),
+        "verifiedDigestCrc32c": verified,
+        "protectionLevel": "SOFTWARE",
+    }
+    ctx.response = tmp_path / "kms-answer.json"
+    ctx.response.write_text(json.dumps(answer))
+
+
+@given("KMS signed the call")
+def kms_signed(ctx, pubsign, tmp_path):
+    kms_answer(ctx, pubsign, tmp_path)
+
+
+@given("KMS signed the call, without verifying the mu's CRC32C")
+def kms_unverified(ctx, pubsign, tmp_path):
+    kms_answer(ctx, pubsign, tmp_path, verified=False)
+
+
+@given("KMS signed the call, and its signature changed on the way")
+def kms_changed(ctx, pubsign, tmp_path):
+    kms_answer(ctx, pubsign, tmp_path, changed=True)
+
+
+@given("KMS signed the call, answering for another key version")
+def kms_other_version(ctx, pubsign, tmp_path):
+    key_ref = json.loads(ctx.request.read_text())["key_ref"]
+    kms_answer(ctx, pubsign, tmp_path, name=key_ref[: key_ref.rindex("/")] + "/2")
+
+
+@when("pubsign writes the KMS call for the request")
+def kms_request(ctx, pubsign):
+    ctx.ran(pubsign("kms-request", "--request", str(ctx.request)))
+
+
+@when("pubsign reads the signature in KMS's answer")
+def kms_signature(ctx, pubsign):
+    ctx.ran(pubsign("kms-signature", "--request", str(ctx.request), "--response", str(ctx.response)))
+
+
+@when("pubsign attaches the signature in KMS's answer")
+def kms_attach(ctx, pubsign):
+    read = pubsign("kms-signature", "--request", str(ctx.request), "--response", str(ctx.response))
+    assert read.code == 0, read.describe()
+    ctx.ran(pubsign("attach", "--request", str(ctx.request), "--message", ctx.message.encode().hex(),
+                    "--signature", read.stdout.strip()))

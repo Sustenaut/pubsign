@@ -20,7 +20,7 @@ pub const FORMAT_VERSION: u32 = 1;
 
 /// A request to sign one message, as it travels to a signer.
 ///
-/// Its JSON has exactly these fields; any other, a context string among
+/// Its JSON has exactly these fields. Any other, a context string among
 /// them, is refused:
 ///
 /// ```json
@@ -261,9 +261,13 @@ pub fn prepare(
 ///
 /// # Errors
 ///
-/// [`Error::MuMismatch`] when `message` is not the request's,
-/// [`Error::BadSignature`] or [`Error::Length`] when the signature does not
-/// verify, and the errors of a request that fails its checks.
+/// Fails only if the request fails its checks ([`Error::Request`] for an
+/// empty `message_id`, `purpose` or `key_ref`, another version, or an
+/// algorithm that does not sign; [`Error::Length`] for a public key or mu
+/// of the wrong length), `message` is not the one the request was prepared for
+/// ([`Error::MuMismatch`]), or the signature does not verify against the
+/// request's public key and `message` ([`Error::Length`] for a signature of
+/// the wrong length, [`Error::BadSignature`] otherwise).
 pub fn attach(request: &SignRequest, message: &[u8], signature: &[u8]) -> Result<Attached, Error> {
     request.check()?;
     let mu = mldsa87::external_mu(&request.public_key, message)?;
