@@ -13,7 +13,7 @@ last-release: v0.1.0
 
 Prepared by `pubrules audit prepare` at `ed8adcc`, against the Rust crate standard named above. pubsign is a library. 0.1.1 is the version to release (`pubrel next --package pubsign`), after `v0.1.0`.
 
-Every rule a machine can decide was decided by `pubrules audit prepare`. The 18 rules that need judgement were then judged against the code at `ed8adcc`, by reading `src/`, `tests/`, `fuzz/`, `testdata/`, the README, SECURITY.md and TESTING.md. What they found is in the sections below. Nothing blocks the release. Two findings fall short of the standard, both in the crate page's form, not in what the code does. Of the 0.1.0 audit's six shortfalls, all six are met in 0.1.1: the Examples and Related crates sections, the `# Errors` of `Signer::sign` and `attach`, the `ml-dsa` oracle, the `KeyVersion::parse` fuzz target, and SECURITY.md.
+Every rule a machine can decide was decided by `pubrules audit prepare`. The 18 rules that need judgement were then judged against the code at `ed8adcc`, by reading `src/`, `tests/`, `fuzz/`, `testdata/`, the README, SECURITY.md and TESTING.md. What they found is in the sections below. Nothing blocks the release. Five findings fall short of the standard, none of them blocking: two in the crate page's form, one in the wording of older `# Errors` sections, and two in the tests (no property tests, and two indirect coverage claims). Of the 0.1.0 audit's six shortfalls, all six are met in 0.1.1: the Examples and Related crates sections, the `# Errors` of `Signer::sign` and `attach`, the `ml-dsa` oracle, the `KeyVersion::parse` fuzz target, and SECURITY.md.
 
 ## Blocks a release
 
@@ -23,24 +23,24 @@ None.
 
 1. **The Examples are not `## Example:` blocks** (section 1.4; `src/lib.rs:45-110`). The section has three examples, and they show failures as well as the happy path. A KMS answer whose signature does not match its CRC32C is refused. A signature attached to another message is `Error::MuMismatch`. A legacy Ed25519 signature on its own is `Error::NotAccepted`. Each example is led by a bold sentence, not by a `## Example: <what it does>` heading, so none of them appears in rustdoc's sidebar or can be linked to.
 2. **Related crates gives no version checked** (section 1.6; `src/lib.rs:125-141`). It names `ml-dsa`, `aws-lc-rs`, `ed25519-dalek` and Google's Cloud KMS client libraries, and says why this crate takes another approach. It does not say which version each claim was checked against: `ml-dsa` 0.1.3, `aws-lc-rs` 1.20.0 and `ed25519-dalek` 3.0.0 in `Cargo.lock`. The `ml-dsa` claims rest on checks that run in `tests/oracle.rs`: it signs and verifies from mu, and it agrees with this crate. The `aws-lc-rs` claim, that it has no external mu, is the reason `LocalSigner::sign` computes mu itself (`src/signer.rs:184-185`). The claim about Google's clients is a design choice, not a check.
+3. **Some older `# Errors` are not worded as promises** (section 2.3). The sections that #5 rewrote are worded as promises: `Signer::sign` (`src/signer.rs:40-47`), `attach`, and `AsymmetricSign::new` and `signature`. `LocalSigner::generate`, `from_seed` and `expanded_private_key` (`src/signer.rs:108-161`), and `gcpkms::KeyVersion::parse` (`src/signer.rs:271`), still read "`Error::X` when …". They are exact, but they are not promises.
+4. **No property tests** (section 3.2; `Cargo.toml`). proptest is not a dev-dependency. The invariants are tested in other ways, at many sizes:
+   - The oracle attaches mu-only signatures for messages of 0, 5 and 70 000 bytes, and compares mu at five sizes up to 70 000 (`tests/oracle.rs`).
+   - The base64 round trip runs over all 256 byte values (`src/kms.rs`).
+   - The request's JSON round trip is a fuzz property.
+
+   A proptest over random messages and seeds would still widen the coverage of `prepare`/`attach`.
+5. **Two `// covers:` claims in `src/kms.rs` are indirect** (section 3.4; `src/kms.rs:283`, `src/kms.rs:292`). `crc32c_is_castagnoli` claims `AsymmetricSign::body`, and `base64_is_rfc_4648` claims `AsymmetricSign::signature`. Each tests a private helper that the method uses (CRC32C with RFC 3720's check value, base64 with RFC 4648's vectors), not the method itself. Both methods are exercised directly in `tests/kms.rs`, whose claims are true. The other 23 claims were spot-checked and are true. Among them, `tests/oracle.rs` now claims `attach` and `sign`, which TESTING.md showed as untested in 0.1.0.
 
 ## Worth considering
 
-3. **`AsymmetricSign::signature` gives `Error::Backend` for every answer that fails a check** (section 2.3; `src/kms.rs`, `signature`). Its `# Errors` is exact and worded as a promise. A caller cannot tell the cases apart without reading the message, though:
+6. **`AsymmetricSign::signature` gives `Error::Backend` for every answer that fails a check** (section 2.3; `src/kms.rs`, `signature`). Its `# Errors` is exact and worded as a promise. A caller cannot tell the cases apart without reading the message, though:
    - an unreadable answer;
    - an answer for another key version;
    - an answer where KMS did not verify the mu's CRC32C;
    - a signature that changed in transit.
 
    Only a wrong length has its own error, `Error::Length`. The cases call for different actions. A CRC32C mismatch may pass on another try. An answer for another key version means the caller is wired wrong. A variant of its own (for example `Error::Kms { reason }`), or a reason field on `Backend`, would let the engine retry only what a retry can fix. The design review of #5 raised this. `Error` is `#[non_exhaustive]`, so a new variant is a minor release.
-4. **Some older `# Errors` are not worded as promises** (section 2.3). The sections that #5 rewrote are worded as promises: `Signer::sign` (`src/signer.rs:40-47`), `attach`, and `AsymmetricSign::new` and `signature`. `LocalSigner::generate`, `from_seed` and `expanded_private_key` (`src/signer.rs:108-161`), and `gcpkms::KeyVersion::parse` (`src/signer.rs:271`), still read "`Error::X` when …". They are exact, but they are not promises.
-5. **No property tests** (section 3.2; `Cargo.toml`). proptest is not a dev-dependency. The invariants are tested in other ways, at many sizes:
-   - The oracle attaches mu-only signatures for messages of 0, 5 and 70 000 bytes, and compares mu at five sizes up to 70 000 (`tests/oracle.rs`).
-   - The base64 round trip runs over all 256 byte values (`src/kms.rs`).
-   - The request's JSON round trip is a fuzz property.
-
-   A proptest over random messages and seeds would still widen the coverage of `prepare`/`attach`.
-6. **Two `// covers:` claims in `src/kms.rs` are indirect** (section 3.4; `src/kms.rs:283`, `src/kms.rs:292`). `crc32c_is_castagnoli` claims `AsymmetricSign::body`, and `base64_is_rfc_4648` claims `AsymmetricSign::signature`. Each tests a private helper that the method uses (CRC32C with RFC 3720's check value, base64 with RFC 4648's vectors), not the method itself. Both methods are exercised directly in `tests/kms.rs`, whose claims are true. The other 23 claims were spot-checked and are true. Among them, `tests/oracle.rs` now claims `attach` and `sign`, which TESTING.md showed as untested in 0.1.0.
 
 ## Sections met
 
