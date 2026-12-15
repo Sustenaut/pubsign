@@ -2,7 +2,7 @@
   "claims": {
     "identity": {
       "class": "archival",
-      "content": "pubsign 0.1.0 is released as v0.1.0 from commit c0c66528594b76e1d37cc28dba1901b0327d7d5d.",
+      "content": "pubsign 0.1.1 is released as v0.1.1 from commit aeb2f05f274ffbd599b92c7368a64b5e2c1d0eb8.",
       "data": {
         "columns": [
           {
@@ -27,25 +27,25 @@
         "rows": [
           [
             "pubsign",
-            "0.1.0",
+            "0.1.1",
             "pubsign --version",
-            "pubsign 0.1.0",
-            "v0.1.0",
-            "c0c66528594b76e1d37cc28dba1901b0327d7d5d"
+            "pubsign 0.1.1",
+            "v0.1.1",
+            "aeb2f05f274ffbd599b92c7368a64b5e2c1d0eb8"
           ]
         ]
       },
-      "scope": "the published release v0.1.0 of pubsign",
+      "scope": "the published release v0.1.1 of pubsign",
       "sources": [
         {
           "ref": "pubsign",
-          "revision": "c0c66528594b76e1d37cc28dba1901b0327d7d5d"
+          "revision": "aeb2f05f274ffbd599b92c7368a64b5e2c1d0eb8"
         }
       ]
     },
     "release": {
       "class": "archival",
-      "content": "pubsign 0.1.0 was released on 2026-12-15 from commit c0c66528594b76e1d37cc28dba1901b0327d7d5d with these changes.",
+      "content": "pubsign 0.1.1 was released on 2026-12-15 from commit aeb2f05f274ffbd599b92c7368a64b5e2c1d0eb8 with these changes.",
       "data": {
         "columns": [
           {
@@ -58,24 +58,24 @@
         "rows": [
           [
             "added",
-            "pubsign 0.1: ML-DSA-87 signing (FIPS 204, pure, hedged, empty context) with external mu, SHA-384, the algorithm and hash registry with legacy Ed25519 verification, a Signer trait with a local test signer and the Google Cloud KMS interface, the prepare/attach contract, the signing policy, and the pubsign command"
+            "pubsign 0.1.1: gcpkms::AsymmetricSign writes Cloud KMS's asymmetricSign call for a request's mu (digest.externalMu, with its CRC32C) and reads the signature out of KMS's answer once KMS's CRC32Cs check out, with no network code; the pubsign command's kms-request and kms-signature do the same for a caller in another language. The tests now check keys, mu and signatures against RustCrypto's ml-dsa and run NIST's external-mu sigVer cases. The crate docs gain Examples and Related crates sections, Signer::sign and attach list every error, and SECURITY.md says when the checks run"
           ]
         ]
       },
       "depends": [
         "#identity"
       ],
-      "scope": "the published release v0.1.0 of pubsign",
+      "scope": "the published release v0.1.1 of pubsign",
       "sources": [
         {
           "ref": "pubsign",
-          "revision": "c0c66528594b76e1d37cc28dba1901b0327d7d5d"
+          "revision": "aeb2f05f274ffbd599b92c7368a64b5e2c1d0eb8"
         }
       ]
     },
     "security": {
       "class": "archival",
-      "content": "pubsign 0.1.0 passed these security checks before release on 2026-12-15.",
+      "content": "pubsign 0.1.1 passed these security checks before release on 2026-12-15.",
       "data": {
         "columns": [
           {
@@ -107,7 +107,7 @@
             "supply-chain audits",
             "cargo vet --locked",
             "cargo-vet 0.10.2",
-            "Vetting Succeeded (22 fully audited, 3 partially audited, 20 exempted)"
+            "Vetting Succeeded (22 fully audited, 3 partially audited, 28 exempted)"
           ],
           [
             "check",
@@ -121,18 +121,18 @@
             "quality audit current",
             ".venv/bin/pubrules audit --check",
             "pubrules 0.58.1",
-            "audit/pubsign-0.1.0.md: pubsign 0.1.0 audited on 2026-12-15 by pubrules audit prepare (pubrules 0.58.1), judged rules reviewed by Claude Code following rust-crate-quality against the current standard "
+            "audit/pubsign-0.1.1.md: pubsign 0.1.1 audited on 2026-12-15 by pubrules audit prepare (pubrules 0.58.1), judged rules reviewed by Claude Code following rust-crate-quality against the current standard "
           ]
         ]
       },
       "depends": [
         "#identity"
       ],
-      "scope": "the published release v0.1.0 of pubsign",
+      "scope": "the published release v0.1.1 of pubsign",
       "sources": [
         {
           "ref": "pubsign",
-          "revision": "c0c66528594b76e1d37cc28dba1901b0327d7d5d"
+          "revision": "aeb2f05f274ffbd599b92c7368a64b5e2c1d0eb8"
         }
       ]
     }
