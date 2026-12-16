@@ -1,0 +1,4 @@
+{
+  "category": "internal",
+  "change": "The --version scenario reads the version from Cargo.toml instead of naming 0.1.0, so a release that bumps the version no longer fails its own CI"
+}
