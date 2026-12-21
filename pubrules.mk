@@ -1,4 +1,4 @@
-# Managed by pubrules 0.65.1: `pubrules sync` rewrites this file, and
+# Managed by pubrules 0.66.2: `pubrules sync` rewrites this file, and
 # `pubrules sync --check` fails when it differs. Include it from the Makefile,
 # and override the variables below there; targets of your own go there too.
 SHELL := /bin/bash
@@ -111,10 +111,11 @@ vectors-check: vectors ## Fail if the committed test vectors differ from what th
 # The verify build gets a target directory of its own. Sharing target/
 # leaves dep-info naming the packaged copy's sources, after which cargo
 # reports the crate Fresh however src/ changes, and tests run a stale binary.
+# One cargo call packages them all: cargo then resolves a crate's dependency
+# on another published crate against that crate's new package, not crates.io,
+# so a release that raises both packages before either is published.
 publish-check: ## Package each published crate and verify it builds as published
-	for crate in $(PUBLISHED_CRATES); do \
-	  CARGO_TARGET_DIR=$(CURDIR)/target/publish-check $(CARGO) publish --dry-run --locked -p $$crate; \
-	done
+	$(if $(strip $(PUBLISHED_CRATES)),CARGO_TARGET_DIR=$(CURDIR)/target/publish-check $(CARGO) publish --dry-run --locked $(foreach crate,$(PUBLISHED_CRATES),-p $(crate)),@echo "no published crates: nothing to package")
 
 msrv: ## Build the published crates on their minimum Rust version (rustup toolchain install $(MSRV))
 	$(CARGO) +$(MSRV) check --locked $(foreach crate,$(PUBLISHED_CRATES),-p $(crate))

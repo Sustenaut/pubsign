@@ -3,7 +3,7 @@
   "bin": "pubsign",
   "ci": {
     "release": {
-      "pubrel": "0.10.0"
+      "pubrel": "0.10.2"
     }
   },
   "protect": {
