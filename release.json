@@ -18,6 +18,12 @@
   },
   "install": "cargo install --locked pubsign --version {version}",
   "key": "pub:sha2-256:qlaj64l7njnwu67jephcnmst4kgrdbmkj3bieflrxtsh4tpv2r7q",
+  "keys": {
+    "schryer": [
+      "pub:sha2-256:qlaj64l7njnwu67jephcnmst4kgrdbmkj3bieflrxtsh4tpv2r7q",
+      "pub:sha2-384:ijmrp4zyh7gnk74zazsgr65nmm2lfh4nmz5cbrwfmwhabvacoaogobfblz3xs2ucgww4wwzbftzd2"
+    ]
+  },
   "semver-checks": true,
   "security": {
     "checks": [
