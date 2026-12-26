@@ -36,7 +36,7 @@ procedural macro (P): code that runs while compiling.
 | `libc` | 0.2.190 | B | audited by bytecode-alliance |  |
 | `memchr` | 2.8.3 | - | not audited (exempt) | Copied from Sustenaut/publet, which exempts the same version. |
 | `pkg-config` | 0.3.34 | - | audited by mozilla |  |
-| `proc-macro2` | 1.0.107 | B | trusted publisher (dtolnay) | Trusted by Mozilla, ISRG and the Bytecode Alliance, whose audits this project imports; pubsign adopts their decision rather than re-reviewing. |
+| `proc-macro2` | 1.0.112 | B | trusted publisher (dtolnay) | Trusted by Mozilla, ISRG and the Bytecode Alliance, whose audits this project imports; pubsign adopts their decision rather than re-reviewing. |
 | `quote` | 1.0.47 | B | audited by mozilla |  |
 | `r-efi` | 6.0.0 | - | not audited (exempt) | Copied from Sustenaut/publet, which exempts the same version. |
 | `rustc_version` | 0.4.1 | - | audited by bytecode-alliance |  |
