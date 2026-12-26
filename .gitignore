@@ -8,3 +8,8 @@ __pycache__/
 /corpus/.publet/
 # Local secrets, such as the Bitwarden token ./with-secrets reads: never committed.
 .env
+
+# What the suite's runs write (make functional, links, coverage).
+/coverage/
+# Python's coverage, run by hand.
+.coverage
