@@ -16,8 +16,8 @@ user-login = "justsmth"
 user-name = "Justin W Smith"
 
 [[publisher.proc-macro2]]
-version = "1.0.112"
-when = "2026-12-26"
+version = "1.0.113"
+when = "2026-12-27"
 user-id = 3618
 user-login = "dtolnay"
 user-name = "David Tolnay"
@@ -58,8 +58,8 @@ user-login = "dtolnay"
 user-name = "David Tolnay"
 
 [[publisher.syn]]
-version = "3.0.10"
-when = "2026-11-09"
+version = "3.0.12"
+when = "2026-12-28"
 user-id = 3618
 user-login = "dtolnay"
 user-name = "David Tolnay"
