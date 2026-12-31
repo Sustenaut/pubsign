@@ -36,7 +36,7 @@ procedural macro (P): code that runs while compiling.
 | `libc` | 0.2.190 | B | audited by bytecode-alliance |  |
 | `memchr` | 2.8.3 | - | not audited (exempt) | Copied from Sustenaut/publet, which exempts the same version. |
 | `pkg-config` | 0.3.34 | - | audited by mozilla |  |
-| `proc-macro2` | 1.0.112 | B | trusted publisher (dtolnay) | Trusted by Mozilla, ISRG and the Bytecode Alliance, whose audits this project imports; pubsign adopts their decision rather than re-reviewing. |
+| `proc-macro2` | 1.0.113 | B | trusted publisher (dtolnay) | Trusted by Mozilla, ISRG and the Bytecode Alliance, whose audits this project imports; pubsign adopts their decision rather than re-reviewing. |
 | `quote` | 1.0.47 | B | audited by mozilla |  |
 | `r-efi` | 6.0.0 | - | not audited (exempt) | Copied from Sustenaut/publet, which exempts the same version. |
 | `rustc_version` | 0.4.1 | - | audited by bytecode-alliance |  |
@@ -51,7 +51,7 @@ procedural macro (P): code that runs while compiling.
 | `signature` | 3.0.0 | - | not audited (exempt) | Copied from Sustenaut/publet, which exempts the same version; the note is publet's. Ships in publet-core (via ed25519 3). Zcash audited 2.1.0 and the delta to 2.2.0; nothing covers 2.2.0 to 3.0.0 (12 files, +649/-451). forbid(unsafe_code). No advisory. As of 2026-10-28. Review by 2027-01-28. |
 | `subtle` | 2.6.1 | - | audited by isrg |  |
 | `syn` | 2.0.119 | - | trusted publisher (dtolnay) | Trusted by Mozilla, ISRG and the Bytecode Alliance, whose audits this project imports; pubsign adopts their decision rather than re-reviewing. |
-| `syn` | 3.0.10 | - | trusted publisher (dtolnay) | Trusted by Mozilla, ISRG and the Bytecode Alliance, whose audits this project imports; pubsign adopts their decision rather than re-reviewing. |
+| `syn` | 3.0.12 | - | trusted publisher (dtolnay) | Trusted by Mozilla, ISRG and the Bytecode Alliance, whose audits this project imports; pubsign adopts their decision rather than re-reviewing. |
 | `typenum` | 1.20.1 | - | not audited (exempt) | Copied from Sustenaut/publet, which exempts the same version; the note is publet's. Mozilla and Zcash published safe-to-deploy deltas 1.15.0 to 1.17.0; nothing covers 1.17.0 to this version, and no set has a full audit. Most of the crate is generated code. As of 2026-10-05. |
 | `unicode-ident` | 1.0.27 | - | trusted publisher (dtolnay) | Trusted by Mozilla, ISRG and the Bytecode Alliance, whose audits this project imports; pubsign adopts their decision rather than re-reviewing. |
 | `untrusted` | 0.7.1 | - | audited by isrg |  |
