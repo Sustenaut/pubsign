@@ -15,12 +15,19 @@ next version. Earlier versions get no separate fixes.
 ## What is checked
 
 pubrules' `rust-ci.yml`, called by `.github/workflows/ci.yml`, runs every
-check the Rust crate standard requires: formatting, clippy, docs, doc
-coverage, packaging, the tests on Linux, macOS, Windows, i686 and s390x, the
-Gherkin suite, the test vectors, the minimum Rust version, fuzzing,
-`cargo deny`, `cargo vet` and OSV-Scanner. It runs on every pull request,
-on every push to `main`, every night (03:17 UTC), and when started by
-hand. A release also needs a current quality audit in `audit/`.
+check the Rust crate standard requires.
+
+**On every pull request, in the merge queue, on every push to `main` and
+every night (03:17 UTC):** formatting, clippy, docs, doc coverage, packaging,
+the tests on Linux, macOS and Windows, the Gherkin suite, the test vectors,
+`cargo deny`, `cargo vet` and OSV-Scanner.
+
+**In the merge queue, on every push to `main` and every night:** the tests on
+i686 and s390x, a build on the minimum Rust version, and fuzzing. These don't
+run on a pull request before it enters the merge queue.
+
+A push to `main` skips a check that already passed on the same files. Every
+check also runs when the workflow is started by hand. A release also needs a current quality audit in `audit/`.
 
 **Fuzzing found** nothing yet.
 
