@@ -32,6 +32,8 @@ It doesn't decide whom to trust:
   for the caller to check.
 - The signature covers the message alone. A request's `message_id`, `purpose` and
   `key_ref` are not signed, so a caller that relies on one puts it in the message.
+- `Algorithm::verify` asks no policy: a valid Ed25519 signature passes it. Whether
+  it counts is for the caller to ask `Policy::check`.
 - A policy counts a legacy signature only when a current one attests it, and takes
   the caller's word for whether one does.
 
