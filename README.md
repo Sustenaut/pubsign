@@ -9,12 +9,23 @@ elsewhere.
 [docs.rs/pubsign](https://docs.rs/pubsign): the overview, examples, how every
 item is tested, and how each dependency is vouched for.
 
-### Usage
+### Installing
 
-```toml
-[dependencies]
-pubsign = "0.1"
+<!-- pubrules:begin install -->
+
+The program, from crates.io:
+
+```sh
+cargo install --locked pubsign
 ```
+
+The library, in your own crate:
+
+```sh
+cargo add pubsign
+```
+
+<!-- pubrules:end install -->
 
 ### Example
 
