@@ -4,8 +4,6 @@ Post-quantum signing for publet and the pub* packages: ML-DSA-87 with
 external mu, SHA-384, and a prepare/attach contract for keys held
 elsewhere.
 
-Licensed under Apache-2.0.
-
 ### Documentation
 
 [docs.rs/pubsign](https://docs.rs/pubsign): the overview, examples, how every
@@ -72,13 +70,40 @@ keyGen, sigGen and sigVer, SHA2-384, Ed25519 sigVer) at a pinned commit,
 and from Python's `hashlib.shake_256` for external mu. `make vectors-check`
 regenerates them and fails on any difference.
 
+### Versioning
+
+<!-- pubrules:begin versioning -->
+
+pubrel works out each release's version from what changed since the last one. From 1.0, a change that breaks what users rely on raises the major version, an addition the minor version and a fix the patch version. Below 1.0 each moves one place: at `0.y.z`, a break raises `y`, and anything else raises `z`. CI compares the library's public API with its last release's.
+
+What each release changed is in [`CHANGELOG.md`](https://github.com/Sustenaut/pubsign/blob/main/CHANGELOG.md).
+
+<!-- pubrules:end versioning -->
+
 ### Minimum Rust version
 
-Rust 1.88, tested in CI. The minimum may rise in a release that bumps the
-minor version, and never in a patch release.
+<!-- pubrules:begin minimum -->
+
+The oldest Rust version it builds on is `rust-version` in [`Cargo.toml`](https://github.com/Sustenaut/pubsign/blob/main/Cargo.toml). CI builds it on that version.
+
+<!-- pubrules:end minimum -->
+
+The minimum Rust version may rise in a release that bumps the minor version, and never in a patch release.
 
 ### Security
 
-Report a vulnerability privately through the repository's Security tab.
-[`SECURITY.md`](SECURITY.md) describes what is checked, and
-[`SUPPLY-CHAIN.md`](SUPPLY-CHAIN.md) how each dependency is vouched for.
+<!-- pubrules:begin security -->
+
+Please report a vulnerability [privately](https://github.com/Sustenaut/pubsign/security/advisories/new), not in a public issue. [`SECURITY.md`](https://github.com/Sustenaut/pubsign/blob/main/SECURITY.md) says what is checked, and what it doesn't protect against.
+
+<!-- pubrules:end security -->
+
+[`SUPPLY-CHAIN.md`](SUPPLY-CHAIN.md) lists how each dependency is vouched for.
+
+### Licence
+
+<!-- pubrules:begin licence -->
+
+Licensed under Apache-2.0: see [`LICENSE`](https://github.com/Sustenaut/pubsign/blob/main/LICENSE).
+
+<!-- pubrules:end licence -->
